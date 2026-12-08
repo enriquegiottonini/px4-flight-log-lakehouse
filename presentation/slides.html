@@ -14,7 +14,7 @@
     --bronze: #a8662b; --bronze-soft: #f8ece0; --silver: #5b6577; --silver-soft: #eceff4; --gold: #a07c08; --gold-soft: #faf2d6;
     --ok: #16884a; --bad: #b9480f; --wait: #a0a6b1; --warn-soft: #fff1e8;
   }
-  @media (prefers-color-scheme: dark) {
+  @media screen and (prefers-color-scheme: dark) {
     :root {
       --bg: #08090c; --slide: #15181e; --text: #e6e8ec; --muted: #9ba1ad; --border: #2a2e37; --soft: #1b1f26;
       --accent: #7ea6ff; --accent-soft: #1d2638; --code: #11141a;
@@ -105,7 +105,51 @@
   .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--wait); flex: none; }
   .dot.up { background: var(--ok); } .dot.down { background: var(--bad); }
 
-  /* slide 4 */
+  /* slide 4: Docker implementation + interface screenshots */
+  .impl { display: grid; grid-template-columns: 0.94fr 1.06fr; gap: 26px; flex: 1; min-height: 0; }
+  .term { background: var(--code); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px;
+    font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .term .cmd { color: var(--muted); margin-bottom: 4px; } .term .cmd b { color: var(--text); }
+  .term table { width: 100%; border-collapse: collapse; }
+  .term th { text-align: left; font-weight: 700; color: var(--muted); font-size: 11px; letter-spacing: .04em; padding: 2px 0; }
+  .term td { padding: 2px 8px 2px 0; white-space: nowrap; }
+  .term td.img { color: var(--muted); }
+  .term .st-ok { color: var(--ok); font-weight: 700; } .term .st-done { color: var(--accent); font-weight: 700; } .term .st-bad { color: var(--bad); font-weight: 700; }
+  .facts { margin-top: 12px; display: grid; grid-template-columns: auto 1fr; gap: 5px 12px; font-size: 13.5px; }
+  .facts dt { font-weight: 700; color: var(--accent); white-space: nowrap; } .facts dd { margin: 0; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; align-content: start; }
+  .shot { margin: 0; }
+  .shot img { display: block; width: 100%; aspect-ratio: 1200 / 750; object-fit: cover; object-position: top left;
+    border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+  .shot figcaption { font-size: 12.5px; margin-top: 4px; line-height: 1.3; }
+  .shot figcaption b { font-size: 13.5px; } .shot figcaption code { font-size: 11.5px; }
+
+  /* slide 6: how the AI was used */
+  .ai { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; flex: 1; min-height: 0; }
+  .prompt { background: var(--code); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px;
+    padding: 9px 13px; font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin: 0 0 10px; }
+  .prompt.small { padding: 5px 11px; margin-bottom: 6px; }
+  .prompt .why { display: block; font: 12px -apple-system, BlinkMacSystemFont, sans-serif; color: var(--muted); margin-top: 2px; }
+  .ai-id { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
+  .ai-id .logo { flex: none; width: 46px; height: 46px; border-radius: 12px; background: var(--accent); color: var(--slide);
+    display: grid; place-items: center; font-weight: 900; font-size: 22px; }
+  .ai-id p { margin: 0; font-size: 14.5px; }
+  .cycle { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 34px; margin-bottom: 12px; }
+  .step-card { position: relative; border: 1px solid var(--border); background: var(--soft); border-radius: 10px; padding: 9px 12px 9px 44px; font-size: 13px; }
+  .step-card b { display: block; font-size: 14.5px; }
+  .step-card i { position: absolute; left: 10px; top: 10px; font-style: normal; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--accent); color: var(--slide); display: grid; place-items: center; font-weight: 800; font-size: 14px; }
+  .step-card::after { position: absolute; color: var(--accent); font-size: 22px; font-weight: 700; }
+  .step-card.s1::after { content: "→"; right: -27px; top: 50%; transform: translateY(-50%); }
+  .step-card.s2::after { content: "↓"; bottom: -24px; left: 50%; transform: translateX(-50%); font-size: 18px; }
+  .step-card.s3::after { content: "←"; left: -27px; top: 50%; transform: translateY(-50%); }
+  .step-card.s4::after { content: "↑"; top: -24px; left: 50%; transform: translateX(-50%); font-size: 18px; }
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 10px; }
+  .stat { background: var(--accent-soft); border-radius: 10px; padding: 6px 8px; text-align: center; }
+  .stat b { display: block; font-size: 22px; line-height: 1.15; color: var(--accent); } .stat span { font-size: 11.5px; color: var(--muted); }
+  .honest { background: var(--warn-soft); border-radius: 10px; padding: 8px 12px; font-size: 13px; }
+
+  /* slide 5 */
   .layers { display: grid; grid-template-columns: 0.8fr 1fr 1.15fr 1.25fr; gap: 12px; }
   .layer { border-radius: 12px; padding: 10px 12px; font-size: 13.5px; }
   .layer h2 { font-size: 17px; margin-bottom: 2px; }
@@ -132,7 +176,8 @@
     html, body { overflow: visible; height: auto; background: #fff; }
     #stage { position: static; transform: none !important; width: 1280px; height: auto; }
     .slide { position: relative; display: flex !important; width: 1280px; height: 720px; border-radius: 0; box-shadow: none; break-after: page; }
-    #progress { display: none; }
+    #progress, .foot .hint { display: none; }
+    .sd path.f { animation: none; }
   }
 </style>
 </head>
@@ -388,8 +433,39 @@
 </section>
 
 <!-- =========================================================================== 4 -->
+<section class="slide" data-title="Implementación en Docker">
+  <div class="kicker">4 · Implementación en Docker</div>
+  <h1>Un archivo Compose, 8 contenedores y sus interfaces</h1>
+  <div class="impl">
+    <div>
+      <div class="term">
+        <div class="cmd">$ <b>make up</b> &nbsp;·&nbsp; $ <b>docker compose ps -a</b></div>
+        <table><thead><tr><th>SERVICE</th><th>IMAGE</th><th>STATE</th><th>PUERTO</th></tr></thead><tbody id="containers"></tbody></table>
+      </div>
+      <dl class="facts">
+        <dt>Definición</dt><dd><code>infrastructure/docker-compose.yml</code>; secretos solo en <code>.env</code>; versiones fijadas.</dd>
+        <dt>Arranque</dt><dd>postgres → lakekeeper-migrate → lakekeeper → <b>setup</b> → trino → airflow, charts. Cada uno espera a que el anterior esté sano (<i>healthcheck</i>).</dd>
+        <dt>Red</dt><dd><code>px4-lakehouse_default</code>: los contenedores se hablan por nombre (<code>trino:8080</code>, <code>rustfs:9000</code>).</dd>
+        <dt>Volúmenes</dt><dd><code>postgres-data</code>, <code>rustfs-data</code>, <code>airflow-logs</code>, <code>airflow-work</code>: los datos sobreviven a <code>make down</code>.</dd>
+        <dt>De una vez</dt><dd><code>setup</code> y <code>lakekeeper-migrate</code> configuran y terminan (<code>exited (0)</code> es lo correcto).</dd>
+      </dl>
+    </div>
+    <div class="shots">
+      <figure class="shot"><img src="img/airflow.jpg" alt="Airflow: grafo de una corrida de px4_transform, todas las tareas en éxito">
+        <figcaption><b>Airflow</b> <code>localhost:8080</code><br>Una corrida real de <code>px4_transform</code>: 49 tareas en verde.</figcaption></figure>
+      <figure class="shot"><img src="img/lakekeeper.jpg" alt="Lakekeeper: vista previa de una tabla gold">
+        <figcaption><b>Lakekeeper</b> <code>localhost:8181/ui</code><br>Catálogo Iceberg: vista previa de una tabla gold.</figcaption></figure>
+      <figure class="shot"><img src="img/trino.jpg" alt="Trino: consultas terminadas de los tableros">
+        <figcaption><b>Trino</b> <code>localhost:8085/ui</code><br>Las consultas SQL de dbt y de los tableros.</figcaption></figure>
+      <figure class="shot"><img src="img/charts.jpg" alt="dbt Charts: tablero PX4 Fleet Overview">
+        <figcaption><b>dbt Charts</b> <code>localhost:8088</code><br>El tablero <i>Fleet overview</i> sobre las tablas gold.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================================== 5 -->
 <section class="slide" data-title="Modelado">
-  <div class="kicker">4 · El modelado de los datos</div>
+  <div class="kicker">5 · El modelado de los datos</div>
   <h1>Arquitectura medallion: cada capa con una sola responsabilidad</h1>
   <div class="layers">
     <div class="layer l-landing"><h2>Landing</h2><div class="rule">Archivos tal como llegan · inmutable · RustFS</div>
@@ -438,12 +514,49 @@
   </div>
 </section>
 
+<!-- =========================================================================== 6 -->
+<section class="slide" data-title="Uso de IA">
+  <div class="kicker">6 · Cómo se usó la IA</div>
+  <h1>Planear, aprobar, ejecutar y verificar: yo decido, la IA construye</h1>
+  <div class="ai">
+    <div>
+      <div class="ai-id"><div class="logo">AI</div>
+        <p><b>Claude Code</b> (Anthropic), app de escritorio, con acceso al repositorio, la terminal y un navegador.<br>
+        Modelo <b>Claude Opus 5.5</b> en la construcción; Claude Fable 5.2 en el cierre.</p></div>
+      <h3>El prompt inicial · 13 oct 2026 (textual)</h3>
+      <p class="prompt">"I need you to look at @definition/task.txt which contains a description of the project we are going to design. I already have a proposal at @DESIGN_PROPOSAL.md. Your task is to review task.txt and the DESIGN_PROPOSAL.md, and by actually looking at the source: https://review.px4.io/browse and its script https://github.com/PX4/flight_review/blob/main/app/download_logs.py. I need you to make a plan on how to accomplish this on CLAUDE.md. Each technology or objective introduced will be accompanied by a checklist so I understand what's being introduced plus some cursory examples so I can explore the docker and the evolution, etc."</p>
+      <h3>Prompts de iteración (textuales)</h3>
+      <p class="prompt small">"Let's use Lakekeeper"<span class="why">Corregí una decisión de diseño: quedó como D-007 en la bitácora.</span></p>
+      <p class="prompt small">"start phase 3"<span class="why">Una fase a la vez; no se avanza con la anterior en rojo.</span></p>
+      <p class="prompt small">"…I see that there are 13 containers. That's a lot…"<span class="why">Pedí simplificar: de 13 a 8 contenedores (fase 10).</span></p>
+    </div>
+    <div>
+      <h3>El método: un ciclo por cada cambio</h3>
+      <div class="cycle">
+        <div class="step-card s1"><i>1</i><b>Plan en el repo</b><code>CLAUDE.md</code>: 10 fases, cada una con lista de verificación y ejemplos para explorar.</div>
+        <div class="step-card s2"><i>2</i><b>Modo plan</b>La IA investiga, pregunta y propone. No toca nada hasta que apruebo.</div>
+        <div class="step-card s4"><i>4</i><b>Bitácora de decisiones</b><code>DECISIONS.md</code>: D-001 a D-010, contexto → decisión → consecuencias.</div>
+        <div class="step-card s3"><i>3</i><b>Modo actuar</b>Implementa y <b>verifica</b>: pruebas, ejecución real y capturas de pantalla.</div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>10</b><span>fases</span></div>
+        <div class="stat"><b>10</b><span>decisiones</span></div>
+        <div class="stat"><b>~55</b><span>prompts míos</span></div>
+        <div class="stat"><b>7</b><span>planes aprobados</span></div>
+        <div class="stat"><b>13</b><span>commits</span></div>
+      </div>
+      <p style="font-size:13.5px;margin-bottom:8px"><b>Yo decido:</b> la fuente de datos, la arquitectura, el alcance y qué se borra. <b>La IA:</b> investiga la fuente real, propone, implementa, prueba y documenta. Del 13 de octubre al 14 de noviembre de 2026.</p>
+      <div class="honest"><b>Lo que enseñó la verificación:</b> la IA también se equivoca. Una prueba desde un clon limpio destapó 5 errores que el entorno de desarrollo ocultaba, y una revisión posterior encontró que los contenedores corrían código viejo. Por eso nada se da por bueno sin ejecutarlo.</div>
+    </div>
+  </div>
+</section>
+
 </div>
 <div id="progress"></div>
 
 <script>
 // Snapshot used when presentation/slides-data.js is missing (stack down). Refresh it with `make slides`.
-const SNAPSHOT = {"generated_at": "2026-10-18T18:36:59+00:00", "kpis": {"index_logs": 316641, "first_upload": "2025-01-01", "last_upload": "2026-10-17", "logs_per_day": 539, "wind_unknown_pct": 99.8, "real_logs": 291903, "sim_pct": 7.8, "flight_hours": 16068, "vehicles": 26641, "ulogs_parsed": 215, "ulog_mb": 3297, "pipeline_runs": 60}, "counts": {"bronze.logs_index_raw": 316641, "bronze.telemetry_raw": 34093, "bronze.log_messages_raw": 42065, "bronze.rejected_records": 0, "silver.stg_logs": 316640, "silver.fct_flight": 316640, "silver.fct_mode_segment": 951241, "silver.fct_telemetry_1min": 769, "silver.dim_vehicle": 26641, "silver.dim_flight_mode": 41, "silver.dim_date": 3609, "silver.snap_vehicles": 26678, "gold.mart_flights_by_class_month": 132, "gold.mart_flight_mode_usage": 148, "gold.mart_reliability_daily": 649, "gold.mart_firmware_adoption": 1032, "gold.mart_flight_envelope": 6, "gold.mart_battery_efficiency": 11, "gold.mart_vehicle_utilization": 26641, "gold.mart_top_log_messages": 122, "gold.mart_pipeline_runs": 60}, "sample_record": {"airframe_name": "Generic Quadcopter", "airframe_type": "Quadrotor x", "description": "", "download_url": "https://cdn.logs.px4.io/02f44904-8dc5-436a-8fd5-fed54a3ba429.ulg", "duration_s": 84, "error_labels": [], "estimator": "EKF2", "feedback": "", "flight_mode_durations": [[2, 84]], "flight_modes": [2], "log_date": "2026-10-17", "log_id": "02f44904-8dc5-436a-8fd5-fed54a3ba429", "mav_type": "Quadrotor", "num_logged_errors": 0, "num_logged_warnings": 0, "rating": "", "source": "webui", "sys_autostart_id": 4001, "sys_hw": "PX4_FMU_V6C", "type": "flightreport", "vehicle_name": "", "vehicle_uuid": "000600000000313234383034511200390023", "ver_sw": "6ea3539157ca358c70a515878b77077af7d4611d", "ver_sw_release": "v1.16.0 255", "video_url": "", "wind_speed": -1}};
+const SNAPSHOT = {"generated_at": "2026-11-14T20:02:26+00:00", "kpis": {"index_logs": 328381, "first_upload": "2025-01-01", "last_upload": "2026-11-13", "logs_per_day": 470.0, "wind_unknown_pct": 99.8, "real_logs": 302988, "sim_pct": 7.7, "flight_hours": 16731.0, "vehicles": 27778, "ulogs_parsed": 737, "ulog_mb": 13878.0, "pipeline_runs": 99}, "counts": {"gold.mart_vehicle_utilization": 27778, "bronze.rejected_records": 0, "silver.fct_mode_segment": 986144, "gold.mart_flight_mode_usage": 149, "bronze.telemetry_raw": 117904, "silver.fct_telemetry_1min": 2339, "gold.mart_flights_by_class_month": 138, "gold.mart_flight_envelope": 6, "silver.fct_flight": 328341, "gold.mart_pipeline_runs": 99, "silver.dim_vehicle": 27778, "bronze.logs_index_raw": 328381, "gold.mart_top_log_messages": 255, "bronze.log_messages_raw": 160392, "gold.mart_firmware_adoption": 1081, "gold.mart_battery_efficiency": 14, "gold.mart_reliability_daily": 676, "silver.dim_date": 3636, "silver.dim_flight_mode": 42, "silver.snap_vehicles": 28041, "silver.stg_logs": 328341}, "sample_record": {"airframe_name": "Generic Quadcopter", "airframe_type": "Quadrotor x", "description": "", "download_url": "https://cdn.logs.px4.io/0067484d-740a-49bf-9c7f-ea428fdac010.ulg", "duration_s": 30, "error_labels": [], "estimator": "EKF2", "feedback": "", "flight_mode_durations": [[14, 23], [2, 3], [1, 4]], "flight_modes": [1, 2, 14], "log_date": "2026-11-13", "log_id": "0067484d-740a-49bf-9c7f-ea428fdac010", "mav_type": "Quadrotor", "num_logged_errors": 0, "num_logged_warnings": 4, "rating": "", "source": "webui", "sys_autostart_id": 4001, "sys_hw": "PX4_FMU_V6X", "type": "flightreport", "vehicle_name": "", "vehicle_uuid": "00060000000032313634323351050031004c", "ver_sw": "99c40407ffd7ac184e2d7b4b293f36f10fe561ef", "ver_sw_release": "v1.15.4 0", "video_url": "", "wind_speed": -1}, "containers": [{"service": "postgres", "image": "postgres:17.11", "state": "healthy", "ports": [5432]}, {"service": "rustfs", "image": "rustfs/rustfs:1.0.1", "state": "healthy", "ports": [9000, 9001]}, {"service": "lakekeeper-migrate", "image": "quay.io/lakekeeper/catalog:v0.14.0", "state": "exited (0)", "ports": []}, {"service": "lakekeeper", "image": "quay.io/lakekeeper/catalog:v0.14.0", "state": "healthy", "ports": [8181]}, {"service": "setup", "image": "px4-lakehouse/airflow:3.3.2-python3.12", "state": "exited (0)", "ports": []}, {"service": "trino", "image": "trinodb/trino:483", "state": "healthy", "ports": [8085]}, {"service": "airflow", "image": "px4-lakehouse/airflow:3.3.2-python3.12", "state": "healthy", "ports": [8080]}, {"service": "charts", "image": "px4-lakehouse/airflow:3.3.2-python3.12", "state": "healthy", "ports": [8088]}]};
 </script>
 <script src="slides-data.js" onerror="void 0"></script>
 <script>
@@ -483,6 +596,13 @@ const SNAPSHOT = {"generated_at": "2026-10-18T18:36:59+00:00", "kpis": {"index_l
   });
   document.getElementById("sample").innerHTML = "{\n" + lines.join("\n") + "\n  <span class=\"muted\">… 12 campos más</span>\n}";
 
+  // --- Docker slide: one row per container (live from `docker compose ps -a`, or the snapshot) ---
+  document.getElementById("containers").innerHTML = (D.containers || SNAPSHOT.containers).map((c) => {
+    const cls = c.state === "healthy" ? "st-ok" : /^exited \(0\)/.test(c.state) ? "st-done" : "st-bad";
+    const image = c.image.replace("quay.io/", "").replace("-python3.12", "");
+    return `<tr><td><b>${c.service}</b></td><td class="img">${image}</td><td class="${cls}">${c.state}</td><td>${c.ports.join(" · ") || "–"}</td></tr>`;
+  }).join("");
+
   // --- footer on every slide ---
   const slides = [...document.querySelectorAll(".slide")];
   const when = new Date(D.generated_at);
@@ -491,7 +611,7 @@ const SNAPSHOT = {"generated_at": "2026-10-18T18:36:59+00:00", "kpis": {"index_l
     : `Datos del ${fmtDate(D.generated_at)} (sin conexión al stack; actualiza con make slides)`;
   slides.forEach((s, i) => s.insertAdjacentHTML("beforeend",
     `<div class="foot ${live ? "live" : ""}"><span><span class="live-dot"></span>${status}</span><span class="spacer"></span>` +
-    `<span>← → para navegar · F pantalla completa</span><span>${i + 1} / ${slides.length}</span></div>`));
+    `<span class="hint">← → para navegar · F pantalla completa</span><span>${i + 1} / ${slides.length}</span></div>`));
 
   // --- navigation ---
   let current = 0;

@@ -5,7 +5,7 @@ COMPOSE := docker compose  # finds infrastructure/docker-compose.yml via COMPOSE
 export
 
 .DEFAULT_GOAL := help
-.PHONY: help env up down reset ps portal course slides logs config psql s3 lifecycle trino airflow dbt dct charts-check test
+.PHONY: help env up down reset ps portal course slides slides-pdf logs config psql s3 lifecycle trino airflow dbt dct charts-check test
 
 help:  ## List targets
 	@grep -hE '^[a-z0-9-]+:.*## ' $(firstword $(MAKEFILE_LIST)) | awk -F':.*## ' '{printf "  make %-13s %s\n", $$1, $$2}'
@@ -39,6 +39,13 @@ course:  ## Open the hands-on course: 16 lessons on this pipeline and data engin
 slides:  ## Open the class presentation (Spanish); refreshes its numbers from Trino if the stack is up
 	@python3 infrastructure/scripts/slides_data.py
 	@open presentation/slides.html 2>/dev/null || xdg-open presentation/slides.html
+
+CHROME ?= /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+slides-pdf:  ## Export the 6-slide deliverable to presentation/px4-lakehouse.pdf (needs Google Chrome; set CHROME=... elsewhere)
+	@python3 infrastructure/scripts/slides_data.py
+	@"$(CHROME)" --headless=new --disable-gpu --no-first-run --no-pdf-header-footer --virtual-time-budget=10000 \
+	  --print-to-pdf=presentation/px4-lakehouse.pdf "file://$(CURDIR)/presentation/slides.html" 2>/dev/null
+	@echo "wrote presentation/px4-lakehouse.pdf"
 
 logs:  ## Follow logs: make logs [S=service]
 	$(COMPOSE) logs -f $(S)

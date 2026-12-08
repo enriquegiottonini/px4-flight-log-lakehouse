@@ -1,0 +1,186 @@
+<!-- Exported from presentation/slides.html (slide 3), labels in English. -->
+<svg xmlns="http://www.w3.org/2000/svg" class="sd" viewBox="-16 -8 1200 516" width="1200" height="516" role="img" aria-label="PX4 lakehouse architecture">
+  <style>
+.sd text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #15171c; }
+.sd .nl { font-size: 15px; font-weight: 700; }
+.sd .ns { font-size: 11.5px; fill: #5d6371; }
+.sd .lbl { font-size: 11px; font-weight: 700; letter-spacing: .03em; }
+.sd .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.sd .box { fill: #f5f6f8; stroke: #e1e4ea; }
+.sd .ico { fill: #e8effc; stroke: #2563d9; stroke-width: 1.6; }
+.sd .ico-line { fill: none; stroke: #2563d9; stroke-width: 1.6; }
+.sd .badge rect { fill: #fff1e8; } .sd .badge text { font-size: 10.5px; font-weight: 700; fill: #b9480f; }
+.sd path.f { fill: none; stroke-width: 2.2; stroke-dasharray: 7 6;  }
+.sd .data { stroke: #e0245e; } .sd .ctl { stroke: #8b5cf6; } .sd .meta { stroke: #16a34a; } .sd .use { stroke: #0ea5e9; }
+.sd .t-data { fill: #e0245e; } .sd .t-ctl { fill: #8b5cf6; } .sd .t-meta { fill: #16a34a; } .sd .t-use { fill: #0ea5e9; }
+  </style>
+  <rect x="-16" y="-8" width="1200" height="516" rx="14" fill="#ffffff"/>
+    <defs>
+      <marker id="ah-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="t-data"/></marker>
+      <marker id="ah-ctl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="t-ctl"/></marker>
+      <marker id="ah-meta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="t-meta"/></marker>
+      <marker id="ah-use" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="t-use"/></marker>
+    </defs>
+
+    <!-- ===== arrows (drawn first, under the nodes) ===== -->
+    <!-- metadata (green) -->
+    <path class="f meta" d="M300,40 L300,18 L1080,18 L1080,42" marker-end="url(#ah-meta)"/>
+    <text class="lbl t-meta" x="690" y="13" text-anchor="middle">AIRFLOW METADATA (DAGs, runs)</text>
+    <path class="f meta" d="M925,75 L1040,75" marker-end="url(#ah-meta)"/>
+    <text class="lbl t-meta" x="982" y="66" text-anchor="middle">STATE</text>
+    <path class="f meta" d="M652,215 C700,150 780,110 838,92" marker-start="url(#ah-meta)" marker-end="url(#ah-meta)"/>
+    <text class="lbl t-meta" x="760" y="168" text-anchor="middle">ICEBERG REST</text>
+    <path class="f meta" d="M335,222 C430,150 700,120 836,84" marker-end="url(#ah-meta)"/>
+    <text class="lbl t-meta" x="420" y="172">COMMIT (PyIceberg)</text>
+
+    <!-- orchestration (purple) -->
+    <path class="f ctl" d="M300,108 L300,202" marker-end="url(#ah-ctl)"/>
+    <text class="lbl t-ctl" x="310" y="150">px4_ingest_daily</text>
+    <path class="f ctl" d="M345,72 L515,72" marker-end="url(#ah-ctl)"/>
+    <text class="lbl t-ctl" x="430" y="62" text-anchor="middle">ASSET → px4_transform</text>
+    <path class="f ctl" d="M572,108 L608,202" marker-end="url(#ah-ctl)"/>
+    <text class="lbl t-ctl" x="590" y="192" text-anchor="end">SQL (dbt build)</text>
+
+    <!-- data (red) -->
+    <path class="f data" d="M128,240 L262,240" marker-end="url(#ah-data)"/>
+    <text class="lbl t-data" x="195" y="230" text-anchor="middle">HTTP GET · ETag/304</text>
+    <text class="ns" x="195" y="258" text-anchor="middle">index .json.gz · .ulg</text>
+    <path class="f data" d="M286,278 L266,345" marker-end="url(#ah-data)"/>
+    <text class="lbl t-data" x="180" y="322">RAW FILES (S3 PUT)</text>
+    <path class="f data" d="M318,278 L420,345" marker-end="url(#ah-data)"/>
+    <text class="lbl t-data" x="384" y="312">BRONZE (append)</text>
+    <path class="f data" d="M600,282 L520,345" marker-start="url(#ah-data)" marker-end="url(#ah-data)"/>
+    <text class="lbl t-data" x="574" y="330">PARQUET read / write</text>
+
+    <!-- consumption (blue) -->
+    <path class="f use" d="M842,240 L660,240" marker-end="url(#ah-use)"/>
+    <text class="lbl t-use" x="752" y="230" text-anchor="middle">SQL</text>
+    <path class="f use" d="M1040,240 L922,240" marker-end="url(#ah-use)"/>
+    <text class="lbl t-use" x="982" y="230" text-anchor="middle">HTTP :8088</text>
+    <path class="f use" d="M862,300 L710,345" marker-end="url(#ah-use)"/>
+    <text class="lbl t-use" x="790" y="340">HTML / PDF</text>
+
+    <!-- ===== nodes ===== -->
+    <!-- PX4 Flight Review (cloud) -->
+    <g transform="translate(80,236)">
+      <circle class="ico" cx="-18" cy="2" r="17"/><circle class="ico" cx="4" cy="-9" r="22"/><circle class="ico" cx="26" cy="3" r="15"/>
+      <rect x="-34" y="0" width="74" height="20" rx="10" style="fill:#e8effc"/>
+      <text x="3" y="12" text-anchor="middle" style="font-weight:900;font-size:15px;fill:#2563d9">PX4</text>
+      <text class="nl" x="3" y="48" text-anchor="middle">PX4 Flight Review</text>
+      <text class="ns" x="3" y="63" text-anchor="middle">public API (external)</text>
+    </g>
+
+    <!-- Airflow (pinwheel) -->
+    <g transform="translate(300,74)">
+      <circle class="box" r="33"/>
+      <g transform="rotate(10)">
+        <path d="M0,0 C-4,-14 4,-26 0,-28 C10,-20 8,-6 0,0 z" fill="#017cee"/>
+        <path d="M0,0 C14,-4 26,4 28,0 C20,10 6,8 0,0 z" fill="#00ad46"/>
+        <path d="M0,0 C4,14 -4,26 0,28 C-10,20 -8,6 0,0 z" fill="#e43921"/>
+        <path d="M0,0 C-14,4 -26,-4 -28,0 C-20,-10 -6,-8 0,0 z" fill="#ffbe00"/>
+      </g>
+      <text class="nl" x="-44" y="-12" text-anchor="end">Airflow 3</text>
+      <text class="ns" x="-44" y="4" text-anchor="end">orchestrator</text>
+      <text class="ns" x="-44" y="18" text-anchor="end">(standalone)</text>
+    </g>
+
+    <!-- drone_ingest (package) -->
+    <g transform="translate(300,240)">
+      <polygon class="ico" points="0,-30 28,-15 28,15 0,30 -28,15 -28,-15"/>
+      <polyline class="ico-line" points="-28,-15 0,0 28,-15"/><line class="ico-line" x1="0" y1="0" x2="0" y2="30"/>
+      <text class="nl" x="40" y="-4">drone_ingest</text>
+      <text class="ns" x="40" y="11">Python · validates, audits</text>
+      <text class="ns" x="40" y="24">runs inside Airflow</text>
+    </g>
+
+    <!-- dbt + Cosmos -->
+    <g transform="translate(556,74)">
+      <rect x="-30" y="-30" width="60" height="60" rx="12" fill="#ff694b"/>
+      <text x="0" y="7" text-anchor="middle" style="font-weight:900;font-size:19px;fill:#fff">dbt</text>
+      <ellipse cx="0" cy="0" rx="40" ry="12" fill="none" stroke="#8b5cf6" stroke-width="1.6" transform="rotate(-20)"/>
+      <text class="nl" x="48" y="-6">dbt + Cosmos</text>
+      <text class="ns" x="48" y="9">bronze → silver → gold</text>
+      <text class="ns" x="48" y="22">one model = one task</text>
+    </g>
+
+    <!-- Trino (engine) -->
+    <g transform="translate(620,240)">
+      <circle class="ico" r="32"/>
+      <polygon points="4,-22 -12,4 0,4 -4,22 12,-4 0,-4" style="fill:#2563d9"/>
+      <text class="nl" x="-42" y="-4" text-anchor="end">Trino</text>
+      <text class="ns" x="-42" y="11" text-anchor="end">SQL engine</text>
+      <text class="ns" x="-42" y="24" text-anchor="end">stores no data</text>
+    </g>
+
+    <!-- Lakekeeper (catalog) -->
+    <g transform="translate(880,74)">
+      <rect class="box" x="-30" y="-30" width="60" height="60" rx="10"/>
+      <rect class="ico" x="-20" y="-22" width="40" height="12" rx="3"/>
+      <rect class="ico" x="-20" y="-6" width="40" height="12" rx="3"/>
+      <rect class="ico" x="-20" y="10" width="40" height="12" rx="3"/>
+      <text class="nl" x="0" y="50" text-anchor="middle">Lakekeeper</text>
+      <text class="ns" x="0" y="64" text-anchor="middle">Iceberg catalog</text>
+      <g class="badge" transform="translate(-52,72)"><rect width="104" height="18" rx="9"/><text x="52" y="13" text-anchor="middle">soft delete · 7 days</text></g>
+    </g>
+
+    <!-- PostgreSQL (cylinder) -->
+    <g transform="translate(1080,74)">
+      <path class="ico" d="M-26,-20 L-26,20 A26,9 0 0 0 26,20 L26,-20"/>
+      <ellipse class="ico" cx="0" cy="-20" rx="26" ry="9"/>
+      <path class="ico-line" d="M-26,0 A26,9 0 0 0 26,0"/>
+      <text class="nl" x="0" y="50" text-anchor="middle">PostgreSQL</text>
+      <text class="ns" x="0" y="64" text-anchor="middle">state: catalog + Airflow</text>
+    </g>
+
+    <!-- dbt Charts (dashboard) -->
+    <g transform="translate(880,240)">
+      <rect class="box" x="-34" y="-28" width="68" height="56" rx="8"/>
+      <rect x="-22" y="2" width="10" height="16" rx="2" style="fill:#2563d9"/>
+      <rect x="-6" y="-10" width="10" height="28" rx="2" style="fill:#2563d9"/>
+      <rect x="10" y="-18" width="10" height="36" rx="2" style="fill:#2563d9"/>
+      <text class="nl" x="0" y="48" text-anchor="middle">dbt Charts</text>
+      <text class="ns" x="0" y="62" text-anchor="middle">4 live boards</text>
+    </g>
+
+    <!-- Users (laptop) -->
+    <g transform="translate(1084,236)">
+      <rect class="ico" x="-30" y="-24" width="60" height="38" rx="4"/>
+      <path class="ico" d="M-40,18 L40,18 L34,26 L-34,26 z"/>
+      <text class="nl" x="0" y="52" text-anchor="middle">Users</text>
+      <text class="ns" x="0" y="66" text-anchor="middle">browser</text>
+    </g>
+
+    <!-- RustFS (S3) with its three buckets -->
+    <g transform="translate(170,350)">
+      <rect class="box" width="600" height="146" rx="14" style="stroke-dasharray:6 5"/>
+      <text class="nl" x="32" y="23">RustFS · S3 object storage</text>
+      <text class="ns" x="300" y="23">every byte lives here</text>
+      <!-- bucket helper: trapezoid + ellipse -->
+      <g transform="translate(92,66)">
+        <path class="ico" d="M-34,-18 L-26,30 A26,7 0 0 0 26,30 L34,-18"/><ellipse class="ico" cx="0" cy="-18" rx="34" ry="9"/>
+        <text class="nl" x="0" y="54" text-anchor="middle">landing</text>
+      </g>
+      <g class="badge" transform="translate(8,124)"><rect width="168" height="18" rx="9"/><text x="84" y="13" text-anchor="middle">lifecycle: deleted after 1 day</text></g>
+      <g transform="translate(300,66)">
+        <path class="ico" d="M-34,-18 L-26,30 A26,7 0 0 0 26,30 L34,-18"/><ellipse class="ico" cx="0" cy="-18" rx="34" ry="9"/>
+        <polygon points="-12,14 -2,-6 4,2 10,-4 18,14" style="fill:#ffffff;stroke:#2563d9;stroke-width:1.4"/>
+        <text class="nl" x="0" y="54" text-anchor="middle">lakehouse</text>
+        <text class="ns" x="0" y="68" text-anchor="middle">Iceberg tables: bronze · silver · gold</text>
+      </g>
+      <g transform="translate(522,66)">
+        <path class="ico" d="M-34,-18 L-26,30 A26,7 0 0 0 26,30 L34,-18"/><ellipse class="ico" cx="0" cy="-18" rx="34" ry="9"/>
+        <text class="nl" x="0" y="54" text-anchor="middle">reports</text>
+        <text class="ns" x="0" y="68" text-anchor="middle">HTML/PDF · 30 days</text>
+      </g>
+    </g>
+
+    <!-- legend -->
+    <g transform="translate(820,360)">
+      <rect class="box" width="340" height="132" rx="12"/>
+      <text class="lbl" x="16" y="24" style="fill:#5d6371">LEGEND</text>
+      <path class="f data" d="M16,46 L66,46"/><text class="ns" x="78" y="50" style="fill:#15171c">data (files and rows)</text>
+      <path class="f ctl" d="M16,70 L66,70"/><text class="ns" x="78" y="74" style="fill:#15171c">orchestration (what runs, when)</text>
+      <path class="f meta" d="M16,94 L66,94"/><text class="ns" x="78" y="98" style="fill:#15171c">metadata and state</text>
+      <path class="f use" d="M16,118 L66,118"/><text class="ns" x="78" y="122" style="fill:#15171c">consumption (boards, reports)</text>
+    </g>
+  </svg>
