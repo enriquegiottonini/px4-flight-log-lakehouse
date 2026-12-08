@@ -1,0 +1,4 @@
+# Language stats: count the pipeline code, not the slides
+course/** linguist-documentation
+presentation/** linguist-documentation
+*.sql linguist-detectable=true
