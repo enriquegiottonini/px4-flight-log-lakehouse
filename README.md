@@ -1,5 +1,7 @@
 # PX4 flight-log lakehouse
 
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
+
 A local lakehouse, in Docker Compose, built on the **public PX4 Flight Review logs** (review.px4.io):
 - **Airflow** downloads the daily log index and the flight logs (ULog).
 - The data lands in **RustFS** (S3) as **Apache Iceberg** tables, catalogued by **Lakekeeper**.
@@ -7,6 +9,16 @@ A local lakehouse, in Docker Compose, built on the **public PX4 Flight Review lo
 - **dbt Charts** serves dashboards and publishes HTML/PDF reports.
 
 Everything runs on one laptop (8 GB RAM for Docker), and every step is visible in the Airflow UI.
+
+<!-- TODO: add a screenshot of http://localhost:8088/fleet_overview/ as docs/img/fleet-overview.png -->
+
+**What the dashboards answer** (4 boards, fed by 9 gold marts):
+- **Fleet overview:** logs and flight hours by vehicle class and month, and the most used flight controllers.
+- **How PX4 vehicles fly:** time spent in each flight mode, multirotor hours by mode, p95 climb rate by class.
+- **Reliability signals:** crash-rated logs, PX4-logged errors, the most common warnings, and which PX4 release each log ran.
+- **Pipeline health:** recorded runs, index records inserted and ULogs parsed by the pipeline itself.
+
+**Stack:** Airflow 3 · Apache Iceberg · Lakekeeper · RustFS (S3) · Trino · dbt + Cosmos · dbt Charts · PostgreSQL · Docker Compose
 
 > Class project: *prototipo con Docker, API y bases de datos* (Docker, an external API, a DBMS and a visualization). Build log and per-phase details: [CLAUDE.md](CLAUDE.md). Decisions: [DECISIONS.md](DECISIONS.md). Source profiling: [docs/reports/](docs/reports/). Class presentation: [presentation/](presentation/).
 
@@ -160,3 +172,7 @@ Then `make up` in your checkout. The script refuses to run when `PX4_MAX_ULOGS_P
 - **Lakekeeper UI "Data not readable in the browser":** the in-browser DuckDB reads S3 through `rustfs.localhost:9000`. Chrome and Firefox resolve `*.localhost` by themselves; other browsers need `127.0.0.1 rustfs.localhost` in `/etc/hosts`. The red "Authentication is OFF" banner is expected.
 - **A DAG doesn't appear:** `make airflow ARGS="dags list-import-errors"`.
 - More gotchas, per phase: the *Findings and gotchas* lists in [CLAUDE.md](CLAUDE.md).
+
+## License
+
+The code in this repository is licensed under [GPL-3.0](LICENSE).
